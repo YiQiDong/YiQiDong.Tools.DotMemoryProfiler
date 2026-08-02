@@ -6,5 +6,6 @@
   "Description": "[易启动工具_DotMemory分析器]是使用DotMemory分析器对程序分析内存使用情况的工具。",
   "Platform": [ "any" ],
   "Runtime": [ "dotnet-8.0","dotMemory-tools-2020.0"],
+  "AgentExecute": "dotnet",
   "AgentStartup": "YiQiDong.Tools.DotMemoryProfiler.dll"
 }
