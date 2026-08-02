@@ -28,7 +28,7 @@ var productDirs = productDict.Keys.ToArray();
 foreach (var productDir in productDirs)
 {
     var publishFolder = $"{productDir}/bin/Release/publish";
-    var productName = QbJson.ReadString(Path.Combine($"src/{productDir}/YiQiDong.Image.json"), "Name");
+    var productName = QbJson.ReadString(Path.Combine($"{productDir}/YiQiDong.Image.json"), "Name");
     var outFolder = Path.GetFullPath("bin");
     if (!Directory.Exists(outFolder))
         Directory.CreateDirectory(outFolder);
@@ -45,7 +45,7 @@ foreach (var productDir in productDirs)
     QbFile.DeleteFiles("bin", $"{productName}_{version}.ymg");
 
     Console.WriteLine($"正在发布{productName}项目...");
-    QbCommand.Run("dotnet", $"publish src/{productDir} -c Release");
+    QbCommand.Run("dotnet", $"publish {productDir} -c Release");
     //只保留需要的runtimes
     QbDotNet.KeepPublishRuntimes(publishFolder, new[] { "win", "win-x64", "linux-x64" });
     //复制文件
